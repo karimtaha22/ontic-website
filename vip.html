@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Loading…</title>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<script>
+var U='https://qqdqkpdclkvppdilbjdg.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFxZHFrcGRjbGt2cHBkaWxiamRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyODI0ODAsImV4cCI6MjEwMTg1ODQ4MH0.UV7ejhUMy7S4ayUonwpRDK3QfbgaAMy-6x42MYyE3cE';
+fetch(U+'/rest/v1/ontic_settings?select=key,value&key=in.(vip_invitation_template,vip_invitation_image,vip_outer_text)',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.json();}).then(function(rows){
+  var S={};(rows||[]).forEach(function(x){S[x.key]=x.value;});
+  if(!S.vip_invitation_template){document.body.textContent='Not available.';return;}
+  window.__INVITATION__=S.vip_invitation_image||'';
+  window.__OUTER_TEXT__=S.vip_outer_text||'';
+  document.open();document.write(S.vip_invitation_template);document.close();
+}).catch(function(e){document.body.textContent='Failed to load.';});
+</script>
+</body>
+</html>
