@@ -79,6 +79,8 @@ iframe{width:100%;height:72vh;border:1px solid var(--line);border-radius:10px;ma
 <div class="row" style="margin-top:10px"><input type="file" id="llf" accept="image/*"><button class="btn gray" id="llx">رجّع الافتراضي</button></div>
 <img id="llp" class="prev" alt="" hidden>
 <h3>برنامج المؤتمر (PDF)</h3><div class="note">بيظهر في صفحة Program بزرار تحميل وزرار عرض أونلاين.</div><div class="row" style="margin-top:10px"><input type="file" id="ppf" accept="application/pdf,.pdf"><button class="btn gray" id="ppx" type="button">شيل الملف</button></div><div id="ppl" class="note"></div>
+<h3>ملخص البرنامج - Program at a Glance (PDF)</h3><div class="note">ملف الـ PDF اللي بيتحمل من زرار Download/View online فوق Program at a Glance في صفحة Program.</div><div class="row" style="margin-top:10px"><input type="file" id="gpf" accept="application/pdf,.pdf"><button class="btn gray" id="gpx" type="button">شيل الملف</button></div><div id="gpl" class="note"></div>
+<h3>دعوة VIP</h3><div class="note">صورة خطاب الدعوة اللي بتظهر في صفحة الدعوة الخاصة (مش ظاهرة في الموقع العادي). ارفع صورة جديدة لو عايز تغيرها.</div><div class="row" style="margin-top:10px"><input type="file" id="vif" accept="image/*"><button class="btn gray" id="vix" type="button">شيل الصورة</button></div><div id="vil" class="note"></div><div class="note" style="margin-top:8px">السطر اللي بيظهر على ظرف الدعوة قبل ما يتفتح:</div><div class="row" style="margin-top:6px;gap:8px"><input type="text" id="vot" style="flex:1;min-width:0" placeholder="ONTiC Best of Lung Cancer Congresses 2026 · Cairo Marriott Zamalek"><button class="btn gray" id="vots" type="button">حفظ</button></div>
 <div class="msg" id="sm"></div>
 </div>
 </div>
@@ -233,6 +235,9 @@ async function loadSettings(){
   if(S.loader_logo){$('llp').src=S.loader_logo;$('llp').hidden=false;}else $('llp').hidden=true;
   if(Array.isArray(S.home_videos))videos=S.home_videos;else if(S.home_video)videos=[{url:S.home_video,caption:S.home_video_caption||''}];else videos=[];vlayout=S.home_video_layout==='row'?'row':'col';vpos=typeof S.home_video_pos==='number'?Math.min(8,Math.max(0,S.home_video_pos)):1;vrender();
   var pl=$('ppl');if(S.program_pdf){pl.innerHTML='الملف الحالي: <a target="_blank" rel="noopener" href="'+S.program_pdf+'">فتح</a>';}else pl.textContent='مفيش ملف مرفوع.';
+  var gl=$('gpl');if(S.glance_pdf){gl.innerHTML='الملف الحالي: <a target="_blank" rel="noopener" href="'+S.glance_pdf+'">فتح</a>';}else gl.textContent='مفيش ملف مرفوع، هيفضل يشتغل بالملف الأساسي اللي في الموقع.';
+  var vl=$('vil');if(S.vip_invitation_image){vl.innerHTML='الصورة الحالية: <a target="_blank" rel="noopener" href="'+S.vip_invitation_image+'">فتح</a>';}else vl.textContent='مفيش صورة مرفوعة.';
+  $('vot').value=S.vip_outer_text||'';
 }
 $('bf').onchange=async function(){var r=await setKey('butterflies',this.checked);if(r.error)toast('فشل: '+r.error.message,true);else toast(this.checked?'الفراشات شغالة':'الفراشات اتقفلت');};
 $('llf').onchange=async function(){var f=this.files[0];if(!f)return;try{toast('جاري الرفع...');var u=await upload(f);var r=await setKey('loader_logo',u);if(r.error)throw r.error;toast('تم تغيير لوجو التحميل ✓');loadSettings();}catch(e){toast('فشل: '+(e.message||e),true);}};
@@ -240,6 +245,13 @@ $('llx').onclick=async function(){var r=await setKey('loader_logo','');if(r.erro
 
 $('ppf').onchange=async function(){var f=this.files[0];if(!f)return;try{toast('جاري رفع البرنامج...');var u=await upload(f);var r=await setKey('program_pdf',u);if(r.error)throw r.error;toast('تم رفع البرنامج ✓');this.value='';loadSettings();}catch(e){toast('فشل: '+(e.message||e),true);}};
 $('ppx').onclick=async function(){var r=await setKey('program_pdf','');if(r.error)toast('فشل',true);else{toast('اتشال الملف');loadSettings();}};
+
+$('gpf').onchange=async function(){var f=this.files[0];if(!f)return;try{toast('جاري رفع الملخص...');var u=await upload(f);var r=await setKey('glance_pdf',u);if(r.error)throw r.error;toast('تم رفع ملخص البرنامج ✓');this.value='';loadSettings();}catch(e){toast('فشل: '+(e.message||e),true);}};
+$('gpx').onclick=async function(){var r=await setKey('glance_pdf','');if(r.error)toast('فشل',true);else{toast('اتشال الملف');loadSettings();}};
+
+$('vif').onchange=async function(){var f=this.files[0];if(!f)return;try{toast('جاري رفع الصورة...');var u=await upload(f);var r=await setKey('vip_invitation_image',u);if(r.error)throw r.error;toast('تم رفع الصورة ✓');this.value='';loadSettings();}catch(e){toast('فشل: '+(e.message||e),true);}};
+$('vix').onclick=async function(){var r=await setKey('vip_invitation_image','');if(r.error)toast('فشل',true);else{toast('اتشالت الصورة');loadSettings();}};
+$('vots').onclick=async function(){var r=await setKey('vip_outer_text',$('vot').value);if(r.error)toast('فشل',true);else toast('اتحفظ ✓');};
 
 enter();
 </script></body></html>
