@@ -141,6 +141,46 @@
 
 <section class="women" id="women"><div class="wrap"><span class="wk">A standalone event &middot; ONTiC 2026</span><h2>Women Who Make a Difference</h2><p class="wl">The congress closed with an event of its own. Women Who Make a Difference brought ONTiC together to honour the women leading cancer care, the clinicians, researchers and advocates whose work decides what happens to patients, and to say it out loud.</p><div class="wgrid"><figure class="wh"><img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796945316999-5ikh2.jpg" alt="Women Who Make a Difference: the summit's group photo on stage"></figure><figure><img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796945340250-ll7vm.jpg" alt="A speaker opening the Women Leadership Summit" loading="lazy"></figure><figure><img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796945324215-g4gtj.jpg" alt="Honouring Pia Hirsch at the Women Leadership Summit" loading="lazy"></figure><figure><img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796945327372-v4v4d.jpg" alt="Honouring Suhair Gouda at the Women Leadership Summit" loading="lazy"></figure><figure><img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796945335917-kgf8y.jpg" alt="Honouring Heba El Zawhry at the Women Leadership Summit" loading="lazy"></figure><figure><img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796945334165-pf8fe.jpg" alt="Honourees and organisers on the summit stage" loading="lazy"></figure><figure><img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796945333653-1r099.jpg" alt="Honouring Suad Suliman at the Women Leadership Summit" loading="lazy"></figure><figure><img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796945337707-wgeca.jpg" alt="Presenting an honour at the Women Leadership Summit" loading="lazy"></figure><figure><img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796945320668-y2vaq.jpg" alt="Guests of the Women Leadership Summit on stage" loading="lazy"></figure></div><div class="wfoot"><span class="wmot">Be inspired. Be empowered. Be part of it.</span><span><b>Women Leadership Summit</b> &middot; held at the close of ONTiC 2026</span></div></div></section>
 
+<style>
+.film{background:#07131f;color:#fff}
+.film .wrap{max-width:1080px}
+.film .chip{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)}
+.film h2{color:#fff}
+.film .lede{color:rgba(255,255,255,.72);max-width:62ch}
+.film-frame{position:relative;margin-top:26px;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 70px rgba(0,0,0,.45);cursor:pointer}
+.film-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,opacity .3s ease}
+.film-frame:hover img{transform:scale(1.02)}
+.film-frame video{width:100%;height:100%;display:block;background:#000}
+.film-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border:0;border-radius:999px;background:#c8102e;color:#fff;font:600 16px/1 "Inter",system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 34px rgba(200,16,46,.45);transition:transform .2s ease,background .2s ease}
+.film-play:hover{transform:translate(-50%,-50%) scale(1.04);background:#e01336}
+.film-play span{width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;display:inline-block}
+.film-meta{position:absolute;right:16px;bottom:14px;font:500 13px/1 "Inter",system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+@media(max-width:640px){.film-frame{border-radius:14px}.film-play{padding:13px 22px;font-size:14px}.film-meta{right:10px;bottom:10px;font-size:12px}}
+</style>
+<section class="hp-sec film" id="film">
+  <div class="wrap">
+    <span class="chip">ONTiC 2026</span>
+    <h2>Two minutes inside the congress</h2>
+    <p class="lede">The official ONTiC 2026 promo film: the halls, the speakers and the people who made the two days in Cairo.</p>
+    <div class="film-frame" id="filmFrame" role="button" tabindex="0" aria-label="Play the ONTiC 2026 promo film">
+      <img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/promo-2026-poster.jpg" alt="Still from the ONTiC 2026 promo film" loading="lazy" width="1280" height="720">
+      <button class="film-play" type="button" id="filmPlay"><span></span>Play the film</button>
+      <span class="film-meta">1:55 &middot; 720p</span>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('filmFrame'); if(!f) return; var done=false;
+  function play(){
+    if(done) return; done=true;
+    f.innerHTML='<video controls autoplay playsinline preload="auto" poster="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/promo-2026-poster.jpg" src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/promo-2026.mp4"></video>';
+    var v=f.querySelector('video'); if(v){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+  }
+  f.addEventListener('click',play);
+  f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();play();} });
+})();
+</script>
 <section class="hp-sec" id="gallery"><div class="wrap"><h2>The gallery</h2>
 <p class="lede">Every photo from the congress, by day, plus the archive of earlier editions.</p>
 <div class="hp-gal">
