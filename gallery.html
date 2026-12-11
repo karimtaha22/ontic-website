@@ -12,13 +12,18 @@
 <div class="ghead"><h2>More from the congress floor</h2><p>Every photo uploaded from ONTiC 2026, including the closing Women Leadership Summit. <a href="./#women">See the summit on the homepage</a>.</p></div>
 <div class="galx" id="gal2"></div>
 </div>
+<div class="gblk" id="blk3">
+<div class="ghead"><span class="gchip">Archive</span><h2>Success from previous years</h2><p>Moments from earlier editions of the congress, kept here as a record of how ONTiC grew.</p></div>
+<div class="galx" id="gal3"></div>
+</div>
 </div></section>
 <script>
-var D1=['g01.jpg','g02.jpg','g03.jpg','g04.jpg','g05.jpg','g06.jpg','g07.jpg','g08.jpg','g09.jpg','g10.jpg','g11.jpg','g12.jpg','g13.jpg','g14.jpg','g15.jpg','g16.jpg'].map(function(x){return 'img/gallery/'+x});
+var D1=["https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944868020-2q9ea.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944869748-5fb9z.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944871297-u6j2l.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944872732-5tjcs.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944874005-e3w1g.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944876139-d12wy.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944878126-pjc1i.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944879636-tl4v0.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944881085-oe3os.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944883072-bh5rr.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944884667-f27x2.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944886132-rne9q.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944888088-r3wsn.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944889730-uhkfu.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944891669-z93mj.jpg", "https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/1796944893297-omsli.jpg"];
+var OLD=['g01.jpg','g02.jpg','g03.jpg','g04.jpg','g05.jpg','g06.jpg','g07.jpg','g08.jpg','g09.jpg','g10.jpg','g11.jpg','g12.jpg','g13.jpg','g14.jpg','g15.jpg','g16.jpg'].map(function(x){return 'img/gallery/'+x});
 var U='https://qqdqkpdclkvppdilbjdg.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFxZHFrcGRjbGt2cHBkaWxiamRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYyODI0ODAsImV4cCI6MjEwMTg1ODQ4MH0.UV7ejhUMy7S4ayUonwpRDK3QfbgaAMy-6x42MYyE3cE';
-var all=D1.slice(),g1=document.getElementById('gal1'),g2=document.getElementById('gal2'),lb,im,cur=0;
+var all=D1.concat(OLD),g1=document.getElementById('gal1'),g2=document.getElementById('gal2'),g3=document.getElementById('gal3'),lb,im,cur=0;
 function tile(grid,src,i,alt){var b=document.createElement('button');b.type='button';var p=new Image();p.src=src;p.alt=alt;if(i>3)p.loading='lazy';b.appendChild(p);b.onclick=function(){open_(i)};grid.appendChild(b)}
-function build(){g1.innerHTML='';D1.forEach(function(s,k){tile(g1,s,k,'ONTiC 2026 Day 1 photo '+(k+1))});g2.innerHTML='';var rest=all.slice(D1.length);rest.forEach(function(s,j){tile(g2,s,D1.length+j,'ONTiC 2026 photo')});document.getElementById('blk2').hidden=!rest.length}
+function build(rest){rest=rest||[];all=D1.concat(rest,OLD);g1.innerHTML='';D1.forEach(function(s,k){tile(g1,s,k,'ONTiC 2026 Day 1 photo '+(k+1))});g2.innerHTML='';rest.forEach(function(s,j){tile(g2,s,D1.length+j,'ONTiC 2026 photo')});document.getElementById('blk2').hidden=!rest.length;g3.innerHTML='';OLD.forEach(function(s,j){tile(g3,s,D1.length+rest.length+j,'Earlier congress photo '+(j+1))});}
 lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.innerHTML='<button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><img alt=""><button class="nx" aria-label="Next">&#8250;</button>';document.body.appendChild(lb);im=lb.querySelector('img');
 function show(k){cur=(k+all.length)%all.length;im.src=all[cur]}
 function open_(k){show(k);lb.hidden=false}
@@ -28,8 +33,8 @@ document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='
 build();
 if(!/[?&]cms=1/.test(location.search))fetch(U+'/rest/v1/ontic_gallery?select=image_url&order=created_at.desc',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
   var ex=rows.map(function(r){return r.image_url}).filter(function(u){return /^https:\/\//.test(u)});
-  if(ex.length){all=D1.concat(ex);build();}
+  build(ex);
 }).catch(function(){});
 </script></main>
-<footer><div class="wrap row"><div class="forg"><span>Congress Organizer</span><img src="img/brand/idea-logo.png" alt="IDEA"></div><div>&copy; 2026 OncoThoracic International Cancer Association. All rights reserved.<br>Website designed &amp; developed by <a href="https://ideaeg.online" target="_blank" rel="noopener">IDEA</a></div><div><a href="https://wa.me/201007770430">WhatsApp</a> &middot; <a href="https://www.facebook.com/share/1Cdbz6GnZb/">Facebook</a> &middot; <a href="https://www.instagram.com/onticegypt/">Instagram</a></div></div></footer>
+<footer><div class="wrap row"><div class="forg"><span>Congress Organizer</span><img src="img/brand/idea-logo.png" alt="IDEA"></div><div>&copy; 2026 OncoThoracic International Cancer Association. All rights reserved.<br>Website designed &amp; developed by <a href="https://ideaeg.online" target="_blank" rel="noopener">IDEA</a></div><div><a href="https://wa.me/201220392277">WhatsApp</a> &middot; <a href="https://www.facebook.com/share/1Cdbz6GnZb/">Facebook</a> &middot; <a href="https://www.instagram.com/onticegypt/">Instagram</a></div></div></footer>
 <script src="js/butterflies.js"></script><script src="js/site.js"></script></body></html>
