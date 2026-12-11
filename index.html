@@ -157,7 +157,7 @@
 .film .chip{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)}
 .film h2{color:#fff}
 .film .lede{color:rgba(255,255,255,.72);max-width:62ch}
-.film-frame{position:relative;margin-top:26px;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 70px rgba(0,0,0,.45);cursor:pointer}
+.film-frame{position:relative;margin-top:26px;border-radius:20px;overflow:hidden;background:#0b1c33 url("https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/promo-2026-poster.jpg") center/cover no-repeat;aspect-ratio:16/9;box-shadow:0 30px 70px rgba(0,0,0,.45);cursor:pointer}
 .film-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,opacity .3s ease}
 .film-frame:hover img{transform:scale(1.02)}
 .film-frame video{width:100%;height:100%;display:block;background:#000}
@@ -173,7 +173,7 @@
     <h2>Two minutes inside the congress</h2>
     <p class="lede">The official ONTiC 2026 promo film: the halls, the speakers and the people who made the two days in Cairo.</p>
     <div class="film-frame" id="filmFrame" role="button" tabindex="0" aria-label="Play the ONTiC 2026 promo film">
-      <img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/promo-2026-poster.jpg" alt="Still from the ONTiC 2026 promo film" loading="lazy" width="1280" height="720">
+      <img src="https://qqdqkpdclkvppdilbjdg.supabase.co/storage/v1/object/public/website-media/ontic/promo-2026-poster.jpg" alt="Still from the ONTiC 2026 promo film" loading="eager" fetchpriority="high" width="1280" height="720">
       <button class="film-play" type="button" id="filmPlay"><span></span>Play the film</button>
       <span class="film-meta">1:55 &middot; 720p</span>
     </div>
