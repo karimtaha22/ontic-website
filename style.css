@@ -204,3 +204,8 @@ ol.obj{padding-left:20px;color:#2a3d4f}ol.obj li{margin:8px 0}
  #posts .opb p{font-size:1rem}
  #latest .ops{grid-template-columns:1fr;gap:22px}
 }
+/* IDEA credit lockup in the footer: logo + label as one link */
+.forg a{display:flex;align-items:center;gap:10px;text-decoration:none;opacity:.92;transition:opacity .18s ease}
+.forg a:hover,.forg a:focus-visible{opacity:1;text-decoration:none}
+.forg a:hover img{filter:brightness(1.08)}
+.forg a:focus-visible{outline:2px solid #cfe3f1;outline-offset:5px;border-radius:4px}
